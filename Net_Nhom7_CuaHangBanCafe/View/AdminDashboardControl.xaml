@@ -1,0 +1,38 @@
+﻿<UserControl x:Class="Net_Nhom7_CuaHangBanCafe.View.AdminDashboardControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="600" Width="900" Background="White">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="TỔNG QUAN HỆ THỐNG" FontSize="28" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <!-- Các thẻ Card thống kê -->
+        <UniformGrid Grid.Row="1" Columns="3" VerticalAlignment="Top" Margin="0,20,0,0">
+            <!-- Thẻ 1 -->
+            <Border Background="#4CAF50" CornerRadius="10" Padding="20" Margin="10" Height="150">
+                <StackPanel>
+                    <TextBlock Text="TỔNG NHÂN VIÊN" Foreground="White" FontSize="16" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding TongNhanVien}" Foreground="White" FontSize="48" FontWeight="Bold" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+            <!-- Thẻ 2 -->
+            <Border Background="#2196F3" CornerRadius="10" Padding="20" Margin="10" Height="150">
+                <StackPanel>
+                    <TextBlock Text="TỔNG MÓN ĐANG BÁN" Foreground="White" FontSize="16" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding TongSanPham}" Foreground="White" FontSize="48" FontWeight="Bold" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+            <!-- Thẻ 3 -->
+            <Border Background="#FF9800" CornerRadius="10" Padding="20" Margin="10" Height="150">
+                <StackPanel>
+                    <TextBlock Text="SỐ BÀN CÓ KHÁCH" Foreground="White" FontSize="16" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding SoBanCoKhach}" Foreground="White" FontSize="48" FontWeight="Bold" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+    </Grid>
+</UserControl>

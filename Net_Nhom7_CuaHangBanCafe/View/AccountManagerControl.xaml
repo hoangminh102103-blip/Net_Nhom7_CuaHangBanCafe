@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="Net_Nhom7_CuaHangBanCafe.View.AccountManagerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="White" Height="600" Width="900">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" BorderBrush="LightGray" BorderThickness="1" Padding="10" Margin="0,0,0,10" CornerRadius="5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Username:" Grid.Row="0" Grid.Column="0" Margin="5"/>
+                <!-- Vô hiệu hóa Username khi đang ở Edit Mode vì Username là Primary Key -->
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="1" Margin="5" Height="25"/>
+                <TextBlock Text="Mật khẩu:" Grid.Row="0" Grid.Column="2" Margin="5"/>
+                <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0" Grid.Column="3" Margin="5" Height="25"/>
+
+                <TextBlock Text="Nhân Viên:" Grid.Row="1" Grid.Column="0" Margin="5"/>
+                <ComboBox ItemsSource="{Binding ListNhanVien}" DisplayMemberPath="TenNhanVien" SelectedValuePath="Id" SelectedValue="{Binding IdNhanVien}" Grid.Row="1" Grid.Column="1" Margin="5" Height="25"/>
+
+                <TextBlock Text="Phân quyền:" Grid.Row="1" Grid.Column="2" Margin="5"/>
+                <ComboBox SelectedValue="{Binding PhanQuyen}" SelectedValuePath="Content" Grid.Row="1" Grid.Column="3" Margin="5" Height="25">
+                    <ComboBoxItem Content="Admin"/>
+                    <ComboBoxItem Content="Staff"/>
+                </ComboBox>
+
+                <StackPanel Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="5">
+                    <Button Content="Mới" Command="{Binding ClearCommand}" Width="70" Margin="5,0"/>
+                    <Button Content="Thêm" Command="{Binding AddCommand}" Width="70" Margin="5,0" Background="#4CAF50" Foreground="White"/>
+                    <Button Content="Sửa" Command="{Binding EditCommand}" Width="70" Margin="5,0" Background="#FF9800" Foreground="White"/>
+                    <Button Content="Xóa" Command="{Binding DeleteCommand}" Width="70" Margin="5,0" Background="#F44336" Foreground="White"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding ListAccount}" SelectedItem="{Binding SelectedItem}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="150"/>
+                <DataGridTextColumn Header="Phân Quyền" Binding="{Binding PhanQuyen}" Width="150"/>
+                <DataGridTextColumn Header="ID Nhân Viên" Binding="{Binding IdNhanVien}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

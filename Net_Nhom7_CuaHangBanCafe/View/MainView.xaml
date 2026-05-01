@@ -1,0 +1,57 @@
+﻿<Window x:Class="Net_Nhom7_CuaHangBanCafe.View.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodel="clr-namespace:Net_Nhom7_CuaHangBanCafe.ViewModel"
+        xmlns:view="clr-namespace:Net_Nhom7_CuaHangBanCafe.View"
+        mc:Ignorable="d"
+        Title="Quản Lý Quán Cafe" Height="720" Width="1280"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- 1. GÁN DATACONTEXT VÀO MAINVIEWMODEL -->
+    <Window.DataContext>
+        <viewmodel:MainViewModel/>
+    </Window.DataContext>
+
+    <!-- 2. ĐỊNH NGHĨA DATATEMPLATE ĐỂ NỐI VIEW VỚI VIEWMODEL -->
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type viewmodel:LoginViewModel}">
+            <view:LoginControl/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodel:AdminDashboardViewModel}">
+            <view:AdminDashboardControl/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodel:EmployeeViewModel}">
+            <view:EmployeeControl/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodel:AccountManagerViewModel}">
+            <view:AccountManagerControl/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <!-- 3. LAYOUT GIAO DIỆN CHÍNH -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <!-- Sidebar -->
+            <ColumnDefinition Width="*"/>
+            <!-- Content Area -->
+        </Grid.ColumnDefinitions>
+
+        <!-- SIDEBAR -->
+        <StackPanel Grid.Column="0" Background="#2C3E50">
+            <TextBlock Text="DEV 1 - MENU" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,20,0,20" HorizontalAlignment="Center"/>
+
+            <Button Content="Trang Đăng Nhập" Command="{Binding ShowLoginCommand}" Height="40" Margin="10,5"/>
+            <Button Content="Dashboard (Admin)" Command="{Binding ShowAdminDashboardCommand}" Height="40" Margin="10,5"/>
+            <Button Content="Quản Lý Tài Khoản" Command="{Binding ShowAccountManagerCommand}" Height="40" Margin="10,5"/>
+            <Button Content="Quản Lý Nhân Viên" Command="{Binding ShowEmployeeCommand}" Height="40" Margin="10,5"/>
+        </StackPanel>
+
+        <!-- CONTENT AREA (Khu vực thay đổi trang) -->
+        <Border Grid.Column="1" Background="#F0F2F5" Margin="10" CornerRadius="10">
+            <ContentControl Content="{Binding CurrentChildView}"/>
+        </Border>
+    </Grid>
+</Window>
